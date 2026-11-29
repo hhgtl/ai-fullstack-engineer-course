@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { ExchangeRatesUnavailableError, UnsupportedCurrencyError } from '../application/currency.errors.js'
-import type { ExchangeRate, ExchangeRates } from '../application/ports/exchange-rates.port.js'
+import { ExchangeRatesUnavailableError, UnsupportedCurrencyError } from '../../application/currency.errors.js'
+import type { ExchangeRate, ExchangeRates } from '../../application/ports/exchange-rates.port.js'
 
 // Free open-access endpoint, no API key. Rates are updated once a day.
 const API_URL = 'https://open.er-api.com/v6/latest/USD'

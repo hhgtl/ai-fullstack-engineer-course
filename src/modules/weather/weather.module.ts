@@ -1,6 +1,6 @@
 import { Composer } from 'grammy'
 import type { Messenger } from '../../shared/ports/messenger.port.js'
-import { OpenMeteoWeatherForecast } from './adapters/open-meteo.weather-forecast.js'
+import { OpenMeteoWeatherForecast } from './adapters/open-meteo/open-meteo.adapter.js'
 import { CITY_ACTION_PATTERN } from './application/weather.actions.js'
 import { WeatherService } from './application/weather.service.js'
 import { createCityHandler } from './presentation/city.handler.js'

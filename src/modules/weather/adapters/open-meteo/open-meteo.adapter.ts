@@ -5,8 +5,8 @@ import type {
   ForecastLocation,
   WeatherCondition,
   WeatherForecast,
-} from '../application/ports/weather-forecast.port.js'
-import { WeatherUnavailableError } from '../application/weather.errors.js'
+} from '../../application/ports/weather-forecast.port.js'
+import { WeatherUnavailableError } from '../../application/weather.errors.js'
 
 // Free for non-commercial use, no API key. Data is CC BY 4.0, so attribution is required.
 const API_URL = 'https://api.open-meteo.com/v1/forecast'

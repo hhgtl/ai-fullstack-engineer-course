@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import type { JokeCategory } from '../application/joke-categories.js'
-import { JokesUnavailableError } from '../application/joke.errors.js'
-import type { Joke, Jokes } from '../application/ports/jokes.port.js'
+import type { JokeCategory } from '../../application/joke-categories.js'
+import { JokesUnavailableError } from '../../application/joke.errors.js'
+import type { Joke, Jokes } from '../../application/ports/jokes.port.js'
 
 // Free, no API key, 120 requests per minute. safe-mode skips offensive jokes.
 // Jokes are in English: JokeAPI has no Ukrainian.
