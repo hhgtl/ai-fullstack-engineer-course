@@ -1,4 +1,3 @@
-import { z } from 'zod'
 import type {
   DailyForecast,
   Forecast,
@@ -7,34 +6,20 @@ import type {
   WeatherForecast,
 } from '../../application/ports/weather-forecast.port.js'
 import { WeatherUnavailableError } from '../../application/weather.errors.js'
-
-// Free for non-commercial use, no API key. Data is CC BY 4.0, so attribution is required.
-const API_URL = 'https://api.open-meteo.com/v1/forecast'
-const SOURCE = 'Open-Meteo'
-const FORECAST_DAYS = 3
-const CACHE_TTL_MS = 15 * 60 * 1000
-const REQUEST_TIMEOUT_MS = 5_000
-
-const responseSchema = z.object({
-  current: z.object({
-    temperature_2m: z.number(),
-    apparent_temperature: z.number(),
-    weather_code: z.number().int(),
-    wind_speed_10m: z.number(),
-  }),
-  daily: z.object({
-    time: z.array(z.string()),
-    weather_code: z.array(z.number().int()),
-    temperature_2m_min: z.array(z.number()),
-    temperature_2m_max: z.array(z.number()),
-    precipitation_probability_max: z.array(z.number().nullable()),
-  }),
-})
-
-type OpenMeteoResponse = z.infer<typeof responseSchema>
+import {
+  OPEN_METEO_API_URL,
+  OPEN_METEO_CACHE_TTL_MS,
+  OPEN_METEO_CURRENT_FIELDS,
+  OPEN_METEO_DAILY_FIELDS,
+  OPEN_METEO_FORECAST_DAYS,
+  OPEN_METEO_REQUEST_TIMEOUT_MS,
+  OPEN_METEO_SOURCE,
+} from './open-meteo.constants.js'
+import { openMeteoResponseSchema } from './open-meteo.schema.js'
+import type { CachedForecast, OpenMeteoDaily } from './open-meteo.types.js'
 
 export class OpenMeteoWeatherForecast implements WeatherForecast {
-  private readonly cache = new Map<string, { forecast: Forecast; expiresAt: number }>()
+  private readonly cache = new Map<string, CachedForecast>()
   private readonly pending = new Map<string, Promise<Forecast>>()
 
   async getForecast(location: ForecastLocation): Promise<Forecast> {
@@ -50,7 +35,7 @@ export class OpenMeteoWeatherForecast implements WeatherForecast {
     if (!request) {
       request = this.fetchForecast(location)
         .then((forecast) => {
-          this.cache.set(key, { forecast, expiresAt: Date.now() + CACHE_TTL_MS })
+          this.cache.set(key, { forecast, expiresAt: Date.now() + OPEN_METEO_CACHE_TTL_MS })
           return forecast
         })
         .finally(() => this.pending.delete(key))
@@ -60,20 +45,20 @@ export class OpenMeteoWeatherForecast implements WeatherForecast {
   }
 
   private async fetchForecast({ latitude, longitude, timeZone }: ForecastLocation): Promise<Forecast> {
-    const url = new URL(API_URL)
+    const url = new URL(OPEN_METEO_API_URL)
     url.search = new URLSearchParams({
       latitude: String(latitude),
       longitude: String(longitude),
-      current: 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m',
-      daily: 'weather_code,temperature_2m_min,temperature_2m_max,precipitation_probability_max',
+      current: OPEN_METEO_CURRENT_FIELDS,
+      daily: OPEN_METEO_DAILY_FIELDS,
       timezone: timeZone,
-      forecast_days: String(FORECAST_DAYS),
+      forecast_days: String(OPEN_METEO_FORECAST_DAYS),
       wind_speed_unit: 'ms',
     }).toString()
 
     let body: unknown
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+      const response = await fetch(url, { signal: AbortSignal.timeout(OPEN_METEO_REQUEST_TIMEOUT_MS) })
       if (!response.ok) {
         throw new Error(`Unexpected HTTP status ${response.status}`)
       }
@@ -82,7 +67,7 @@ export class OpenMeteoWeatherForecast implements WeatherForecast {
       throw new WeatherUnavailableError({ cause: err })
     }
 
-    const parsed = responseSchema.safeParse(body)
+    const parsed = openMeteoResponseSchema.safeParse(body)
     if (!parsed.success) {
       throw new WeatherUnavailableError({ cause: parsed.error })
     }
@@ -95,12 +80,12 @@ export class OpenMeteoWeatherForecast implements WeatherForecast {
         windSpeed: parsed.data.current.wind_speed_10m,
       },
       days: toDays(parsed.data.daily),
-      source: SOURCE,
+      source: OPEN_METEO_SOURCE,
     }
   }
 }
 
-function toDays(daily: OpenMeteoResponse['daily']): DailyForecast[] {
+function toDays(daily: OpenMeteoDaily): DailyForecast[] {
   return daily.time.map((date, i) => {
     const code = daily.weather_code[i]
     const min = daily.temperature_2m_min[i]
