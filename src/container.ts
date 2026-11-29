@@ -4,6 +4,7 @@ import type { Config } from './config.js'
 import { createCurrencyModule } from './modules/currency/currency.module.js'
 import { createGreetingModule } from './modules/greeting/greeting.module.js'
 import { createHealthModule } from './modules/health/health.module.js'
+import { createJokeModule } from './modules/joke/joke.module.js'
 import { createWeatherModule } from './modules/weather/weather.module.js'
 import { TelegramMessenger } from './shared/adapters/telegram/telegram.messenger.js'
 
@@ -17,12 +18,14 @@ export function createContainer(config: Config) {
   // Modules
   const currencyModule = createCurrencyModule({ messenger })
   const weatherModule = createWeatherModule({ messenger })
+  const jokeModule = createJokeModule({ messenger })
   const greetingModule = createGreetingModule({ messenger })
   const healthModule = createHealthModule()
 
   registerModules(bot, [
     currencyModule,
     weatherModule,
+    jokeModule,
     // greeting echoes any text, so it must stay last.
     greetingModule,
   ])
