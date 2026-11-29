@@ -12,14 +12,13 @@ export type JokeCategory = (typeof JOKE_CATEGORIES)[number]['id']
 
 export type ParseJokeCategoryResult =
   | { ok: true; category: JokeCategory }
-  | { ok: false; error: 'missing' }
   | { ok: false; error: 'unknown'; input: string }
 
-// Parses the argument of "/joke <category>", case-insensitive.
+// Parses the argument of "/joke [category]", case-insensitive. No category means any.
 export function parseJokeCategory(input: string): ParseJokeCategoryResult {
   const value = input.trim()
   if (!value) {
-    return { ok: false, error: 'missing' }
+    return { ok: true, category: 'any' }
   }
 
   const category = JOKE_CATEGORIES.find(({ id }) => id === value.toLowerCase())

@@ -5,7 +5,7 @@ import type { Joke, Jokes } from './ports/jokes.port.js'
 
 export type SendJokeInput = {
   chatId: number
-  // Argument after the command, e.g. "programming".
+  // Argument after the command, e.g. "programming"; empty means any category.
   text: string
 }
 
@@ -32,9 +32,7 @@ export class JokeService {
   private async buildReply(text: string): Promise<string> {
     const parsed = parseJokeCategory(text)
     if (!parsed.ok) {
-      return parsed.error === 'missing'
-        ? `Вкажи категорію жарту.\n\n${CATEGORIES_HELP}`
-        : `Не знаю категорії «${truncate(parsed.input)}».\n\n${CATEGORIES_HELP}`
+      return `Не знаю категорії «${truncate(parsed.input)}».\n\n${CATEGORIES_HELP}`
     }
 
     try {
