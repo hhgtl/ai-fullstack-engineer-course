@@ -1,4 +1,5 @@
-// Registers the Telegram webhook with the token and secret from .env.
+// Registers the Telegram webhook with the token and secret from .env,
+// and the command list shown in the bot's "Menu" button.
 // Usage: pnpm webhook:set [base-url]
 //   Without base-url the ngrok tunnel is used: https://<NGROK_DOMAIN>.
 //   On a server pass its public URL: pnpm webhook:set https://bot.example.com
@@ -6,6 +7,13 @@
 const WEBHOOK_PATH = '/telegram/webhook'
 // Telegram allows only these characters in a webhook secret token.
 const SECRET_PATTERN = /^[A-Za-z0-9_-]{1,256}$/
+
+// Shown in the bot's "Menu" button. Keep in sync with the commands registered in src/modules.
+const BOT_COMMANDS = [
+  { command: 'start', description: 'Привітання' },
+  { command: 'convert', description: 'Конвертувати валюту: /convert 100 USD UAH' },
+  { command: 'weather', description: 'Прогноз погоди в обласних центрах' },
+]
 
 function fail(message) {
   console.error(message)
@@ -49,6 +57,9 @@ try {
     drop_pending_updates: true,
   })
   console.log(`Webhook set: ${webhookUrl.href}`)
+
+  await callApi('setMyCommands', { commands: BOT_COMMANDS })
+  console.log(`Commands set: ${BOT_COMMANDS.map(({ command }) => `/${command}`).join(', ')}`)
 
   const info = await callApi('getWebhookInfo')
   console.log(`Pending updates: ${info.pending_update_count}`)
