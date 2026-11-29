@@ -1,10 +1,8 @@
-import { Bot } from 'grammy'
-import type { GreetingService } from './modules/greeting/application/greeting.service.js'
-import { createStartHandler } from './modules/greeting/presentation/start.handler.js'
-import { createTextHandler } from './modules/greeting/presentation/text.handler.js'
+import { Bot, type Composer, type Context } from 'grammy'
 
-export type BotServices = {
-  greetingService: GreetingService
+// What a module has to expose to plug its handlers into the bot.
+export type BotModule = {
+  composer: Composer<Context>
 }
 
 export function createBot(token: string) {
@@ -18,7 +16,9 @@ export function createBot(token: string) {
   return bot
 }
 
-export function registerBotHandlers(bot: Bot, { greetingService }: BotServices) {
-  bot.command('start', createStartHandler(greetingService))
-  bot.on('message:text', createTextHandler(greetingService))
+// Modules are tried in order: the first handler that matches an update wins.
+export function registerModules(bot: Bot, modules: BotModule[]) {
+  for (const module of modules) {
+    bot.use(module.composer)
+  }
 }

@@ -1,21 +1,24 @@
-import { TelegramMessenger } from './shared/adapters/telegram/telegram.messenger.js'
 import { createApp } from './app.js'
-import { GreetingService } from './modules/greeting/application/greeting.service.js'
+import { createBot, registerModules } from './bot.js'
 import type { Config } from './config.js'
-import { createBot, registerBotHandlers } from './bot.js'
+import { createGreetingModule } from './modules/greeting/greeting.module.js'
+import { TelegramMessenger } from './shared/adapters/telegram/telegram.messenger.js'
 
-// Composition root: the only place that knows about every layer and wires them together.
+// Composition root: the only place that knows about every module and adapter and wires them together.
 export function createContainer(config: Config) {
   const bot = createBot(config.telegramBotToken)
 
-  // Adapters
+  // Shared adapters
   const messenger = new TelegramMessenger(bot.api)
 
-  // Application
-  const greetingService = new GreetingService(messenger)
+  // Modules
+  const greetingModule = createGreetingModule({ messenger })
 
-  // Presentation
-  registerBotHandlers(bot, { greetingService })
+  registerModules(bot, [
+    // greeting echoes any text, so it must stay last.
+    greetingModule,
+  ])
+
   const app = createApp({
     bot,
     webhookSecret: config.bot.mode === 'webhook' ? config.bot.webhookSecret : undefined,
