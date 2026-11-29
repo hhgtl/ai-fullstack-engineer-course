@@ -1,4 +1,4 @@
-# Архітектура
+                  # Архітектура
 
 Telegram-бот на Hono + grammY (TypeScript, Node). Архітектура модульна: кожна фіча живе в `src/modules/<name>/`, а спільне для модулів лежить у `src/shared/`.
 
