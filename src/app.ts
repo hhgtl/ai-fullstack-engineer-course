@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import type { Bot } from 'grammy'
-import { healthRoute } from './shared/http/health.route.js'
+import { healthRoute } from './modules/health/presentation/health.route.js'
 import { createTelegramWebhookRoute } from './shared/http/telegram-webhook.route.js'
 
 export type AppDeps = {
