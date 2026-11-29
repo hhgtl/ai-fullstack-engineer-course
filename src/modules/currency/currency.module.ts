@@ -1,6 +1,6 @@
 import { Composer } from 'grammy'
 import type { Messenger } from '../../shared/ports/messenger.port.js'
-import { ErApiExchangeRates } from './adapters/er-api.exchange-rates.js'
+import { ErApiExchangeRates } from './adapters/er-api/er-api.adapter.js'
 import { CurrencyService } from './application/currency.service.js'
 import { createConvertHandler } from './presentation/convert.handler.js'
 

@@ -6,7 +6,7 @@ import { createGreetingModule } from './modules/greeting/greeting.module.js'
 import { createHealthModule } from './modules/health/health.module.js'
 import { createJokeModule } from './modules/joke/joke.module.js'
 import { createWeatherModule } from './modules/weather/weather.module.js'
-import { TelegramMessenger } from './shared/adapters/telegram/telegram.messenger.js'
+import { TelegramMessenger } from './shared/adapters/telegram/telegram.adapter.js'
 
 // Composition root: the only place that knows about every module and adapter and wires them together.
 export function createContainer(config: Config) {

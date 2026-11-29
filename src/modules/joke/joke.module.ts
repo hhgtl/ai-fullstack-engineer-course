@@ -1,6 +1,6 @@
 import { Composer } from 'grammy'
 import type { Messenger } from '../../shared/ports/messenger.port.js'
-import { JokeApiJokes } from './adapters/jokeapi.jokes.js'
+import { JokeApiJokes } from './adapters/jokeapi/jokeapi.adapter.js'
 import { JokeService } from './application/joke.service.js'
 import { createJokeHandler } from './presentation/joke.handler.js'
 

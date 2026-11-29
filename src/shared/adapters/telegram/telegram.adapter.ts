@@ -1,8 +1,6 @@
 import { InlineKeyboard, type Api } from 'grammy'
 import type { MessageButton, Messenger, SendMessageOptions } from '../../ports/messenger.port.js'
-
-// Telegram limits callback_data to 64 bytes.
-const MAX_ACTION_BYTES = 64
+import { TELEGRAM_MAX_CALLBACK_DATA_BYTES } from './telegram.constants.js'
 
 export class TelegramMessenger implements Messenger {
   constructor(private readonly api: Api) {}
@@ -21,8 +19,8 @@ function toInlineKeyboard(rows: MessageButton[][]): InlineKeyboard {
   return InlineKeyboard.from(
     rows.map((row) =>
       row.map(({ text, action }) => {
-        if (Buffer.byteLength(action, 'utf8') > MAX_ACTION_BYTES) {
-          throw new Error(`Button action exceeds ${MAX_ACTION_BYTES} bytes: ${action}`)
+        if (Buffer.byteLength(action, 'utf8') > TELEGRAM_MAX_CALLBACK_DATA_BYTES) {
+          throw new Error(`Button action exceeds ${TELEGRAM_MAX_CALLBACK_DATA_BYTES} bytes: ${action}`)
         }
         return InlineKeyboard.text(text, action)
       }),
