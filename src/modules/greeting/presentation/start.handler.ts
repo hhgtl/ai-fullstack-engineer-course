@@ -1,5 +1,5 @@
 import type { CommandContext, Context } from 'grammy'
-import type { GreetingService } from '../../../application/greeting/greeting.service.js'
+import type { GreetingService } from '../application/greeting.service.js'
 
 export function createStartHandler(greetingService: GreetingService) {
   return async (ctx: CommandContext<Context>) => {

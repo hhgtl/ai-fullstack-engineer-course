@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import type { Bot } from 'grammy'
-import { healthRoute } from './presentation/http/health.route.js'
-import { createTelegramRoute } from './presentation/http/telegram.route.js'
+import { healthRoute } from './shared/http/health.route.js'
+import { createTelegramWebhookRoute } from './shared/http/telegram-webhook.route.js'
 
 export type AppDeps = {
   bot: Bot
@@ -15,7 +15,7 @@ export function createApp({ bot, webhookSecret }: AppDeps) {
   app.route('/health', healthRoute)
 
   if (webhookSecret) {
-    app.route('/telegram', createTelegramRoute(bot, webhookSecret))
+    app.route('/telegram', createTelegramWebhookRoute(bot, webhookSecret))
   }
 
   return app

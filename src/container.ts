@@ -1,8 +1,8 @@
-import { TelegramMessenger } from './adapters/telegram/telegram.messenger.js'
+import { TelegramMessenger } from './shared/adapters/telegram/telegram.messenger.js'
 import { createApp } from './app.js'
-import { GreetingService } from './application/greeting/greeting.service.js'
+import { GreetingService } from './modules/greeting/application/greeting.service.js'
 import type { Config } from './config.js'
-import { createBot, registerBotHandlers } from './presentation/bot/bot.js'
+import { createBot, registerBotHandlers } from './bot.js'
 
 // Composition root: the only place that knows about every layer and wires them together.
 export function createContainer(config: Config) {

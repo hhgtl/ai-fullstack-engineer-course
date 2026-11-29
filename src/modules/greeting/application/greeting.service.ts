@@ -1,4 +1,4 @@
-import type { Messenger } from '../ports/messenger.port.js'
+import type { Messenger } from '../../../shared/ports/messenger.port.js'
 
 export type GreetInput = {
   chatId: number

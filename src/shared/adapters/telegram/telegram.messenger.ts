@@ -1,5 +1,5 @@
 import type { Api } from 'grammy'
-import type { Messenger } from '../../application/ports/messenger.port.js'
+import type { Messenger } from '../../ports/messenger.port.js'
 
 export class TelegramMessenger implements Messenger {
   constructor(private readonly api: Api) {}

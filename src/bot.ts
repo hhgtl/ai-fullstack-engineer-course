@@ -1,7 +1,7 @@
 import { Bot } from 'grammy'
-import type { GreetingService } from '../../application/greeting/greeting.service.js'
-import { createStartHandler } from './handlers/start.handler.js'
-import { createTextHandler } from './handlers/text.handler.js'
+import type { GreetingService } from './modules/greeting/application/greeting.service.js'
+import { createStartHandler } from './modules/greeting/presentation/start.handler.js'
+import { createTextHandler } from './modules/greeting/presentation/text.handler.js'
 
 export type BotServices = {
   greetingService: GreetingService
