@@ -13,4 +13,7 @@ export type SendMessageOptions = {
 // without knowing which messenger or library sits behind it.
 export interface Messenger {
   sendMessage(chatId: number, text: string, options?: SendMessageOptions): Promise<void>
+  // Sends the image at photoUrl as a photo, not as a link.
+  // Throws PhotoRejectedError when the messenger refused the photo.
+  sendPhoto(chatId: number, photoUrl: string): Promise<void>
 }
