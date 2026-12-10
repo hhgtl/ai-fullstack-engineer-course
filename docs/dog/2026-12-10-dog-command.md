@@ -1,6 +1,6 @@
 # Feature: команда /dog — випадкове фото собаки
 
-**Статус:** draft
+**Статус:** done
 **Реалізує:** UC-DOG-01 (потоки: основний, 1a, 1b, 2a, 3a)
 
 ## Контекст
@@ -49,10 +49,10 @@
   - `application/dog.errors.ts`: `DogPhotosUnavailableError`;
   - `application/dog.service.ts`: `DogService.sendRandomPhoto({ chatId })` бере URL через порт `DogPhotos` і надсилає його через `Messenger.sendPhoto`; на `DogPhotosUnavailableError` і `PhotoRejectedError` надсилає відповідний текст, інші помилки прокидає далі;
   - `presentation/dog.handler.ts`: `createDogHandler(dogService)` передає в сервіс тільки `chatId`;
-  - `adapters/dog-ceo/`: `dog-ceo.adapter.ts` (клас `DogCeoDogPhotos`), `dog-ceo.constants.ts` (`DOG_CEO_RANDOM_IMAGE_URL`, `DOG_CEO_REQUEST_TIMEOUT_MS = 5_000`), `dog-ceo.schema.ts` (`dogCeoResponseSchema`: `status` — літерал `success`, `message` — URL з протоколом `https`), `dog-ceo.types.ts` (`DogCeoResponse`);
+  - `adapters/dog-ceo/`: `dog-ceo.adapter.ts` (клас `DogCeoDogPhotos`), `dog-ceo.constants.ts` (`DOG_CEO_RANDOM_IMAGE_URL`, `DOG_CEO_REQUEST_TIMEOUT_MS = 5_000`), `dog-ceo.schema.ts` (`dogCeoResponseSchema`: `status` — літерал `success`, `message` — URL з протоколом `https`); `dog-ceo.types.ts` не потрібен: адаптер повертає рядок і не використовує тип відповіді;
   - `dog.module.ts`: `createDogModule({ messenger })` повертає `{ composer }` з `composer.command('dog', ...)`.
 - **Спільний порт** `src/shared/ports/messenger.port.ts`: новий метод `sendPhoto(chatId: number, photoUrl: string): Promise<void>`. Якщо Telegram відхилив фото, метод кидає `PhotoRejectedError` з нового файлу `src/shared/ports/messenger.errors.ts`.
-- **Спільний адаптер** `src/shared/adapters/telegram/telegram.adapter.ts`: `TelegramMessenger.sendPhoto` викликає `api.sendPhoto(chatId, photoUrl)`; `GrammyError` з `error_code` 400 перетворює на `PhotoRejectedError`, решту помилок прокидає без змін.
+- **Спільний адаптер** `src/shared/adapters/telegram/telegram.adapter.ts`: `TelegramMessenger.sendPhoto` викликає `api.sendPhoto(chatId, photoUrl)`; `GrammyError` з `error_code` 400 (`TELEGRAM_BAD_REQUEST` у `telegram.constants.ts`) перетворює на `PhotoRejectedError`, решту помилок прокидає без змін.
 - **Зв'язування** `src/container.ts`: `createDogModule({ messenger })` додається в `registerModules` перед `greeting`, бо `greeting` відповідає на будь-який текст.
 - **Меню команд** `scripts/set-webhook.mjs`: у `BOT_COMMANDS` додається `{ command: 'dog', description: 'Випадкове фото собаки' }`.
 - **Документація** `docs/architecture.md`: Dog CEO додається на діаграми контексту й контейнерів, модуль `dog` — на діаграму компонентів.
