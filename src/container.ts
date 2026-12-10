@@ -2,6 +2,7 @@ import { createApp } from './app.js'
 import { createBot, registerModules } from './bot.js'
 import type { Config } from './config.js'
 import { createCurrencyModule } from './modules/currency/currency.module.js'
+import { createDogModule } from './modules/dog/dog.module.js'
 import { createGreetingModule } from './modules/greeting/greeting.module.js'
 import { createHealthModule } from './modules/health/health.module.js'
 import { createJokeModule } from './modules/joke/joke.module.js'
@@ -19,6 +20,7 @@ export function createContainer(config: Config) {
   const currencyModule = createCurrencyModule({ messenger })
   const weatherModule = createWeatherModule({ messenger })
   const jokeModule = createJokeModule({ messenger })
+  const dogModule = createDogModule({ messenger })
   const greetingModule = createGreetingModule({ messenger })
   const healthModule = createHealthModule()
 
@@ -26,6 +28,7 @@ export function createContainer(config: Config) {
     currencyModule,
     weatherModule,
     jokeModule,
+    dogModule,
     // greeting echoes any text, so it must stay last.
     greetingModule,
   ])
