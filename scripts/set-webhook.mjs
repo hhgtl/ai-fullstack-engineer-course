@@ -14,6 +14,7 @@ const BOT_COMMANDS = [
   { command: 'convert', description: 'Конвертувати валюту: /convert 100 USD UAH' },
   { command: 'weather', description: 'Прогноз погоди в обласних центрах' },
   { command: 'joke', description: 'Випадковий жарт англійською, можна з категорією: /joke programming' },
+  { command: 'dog', description: 'Випадкове фото собаки' },
 ]
 
 function fail(message) {
